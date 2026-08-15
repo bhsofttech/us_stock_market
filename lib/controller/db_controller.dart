@@ -84,7 +84,11 @@ class DashBordController extends GetxController {
   // Method to trigger the future update
   void loadTopGstocks(String url) async {
     topGstocksFuture.value = fetchdbTopGstocks(url);
-    cachedbGStocksFuture = await topGstocksFuture.value;
+    try {
+      cachedbGStocksFuture = await topGstocksFuture.value;
+    } catch (e) {
+      // Handled by FutureBuilder
+    }
     update(); // Trigger UI rebuild if needed
   }
 
@@ -168,7 +172,11 @@ class DashBordController extends GetxController {
   // Method to trigger the future update
   void loadTopLstocks(String url) async {
     topLstocksFuture.value = fetchdbTopLstocks(url);
-    cachedbLossStocksFuture = await topLstocksFuture.value;
+    try {
+      cachedbLossStocksFuture = await topLstocksFuture.value;
+    } catch (e) {
+      // Handled by FutureBuilder
+    }
     update(); // Trigger UI rebuild if needed
   }
 
@@ -254,7 +262,11 @@ class DashBordController extends GetxController {
   // Method to trigger the future update (call this when you want to fetch data)
   void loadLargeCapStocks(String url) async {
     dbLargeCapStocksFuture.value = fetchdbLargeCapStocks(url);
-    cachedbLargeCapStocksFuture = await dbLargeCapStocksFuture.value;
+    try {
+      cachedbLargeCapStocksFuture = await dbLargeCapStocksFuture.value;
+    } catch (e) {
+      // Handled by FutureBuilder
+    }
     update(); // Trigger UI rebuild if needed
   }
 }

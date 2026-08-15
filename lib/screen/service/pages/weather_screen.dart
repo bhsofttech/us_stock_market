@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/controller/weather_controller.dart';
 import 'package:us_stock_market/models/weather_indo.dart';
 
@@ -42,7 +41,6 @@ class _WeatherScreenState extends State<WeatherScreen>
   @override
   void initState() {
     super.initState();
-    Get.find<GoogleAdsController>().showAds();
     _slideController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,

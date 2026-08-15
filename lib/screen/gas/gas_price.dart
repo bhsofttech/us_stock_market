@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/screen/gas/gas_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -15,7 +14,6 @@ class GasPrice extends StatefulWidget {
 
 class _GasPriceState extends State<GasPrice> {
   final GasController _gasController = Get.find();
-  final GoogleAdsController _googleAdsController = Get.find();
 
   // iOS Dark theme color palette
   final Color primaryBlue = const Color(0xFF0A84FF);
@@ -36,8 +34,6 @@ class _GasPriceState extends State<GasPrice> {
   }
 
   Future<void> callApi() async {
-    _googleAdsController.showAds();
-    _googleAdsController.isShow.value = false;
     await _gasController.fetchGasPrice(endPoint: "/state-gas-price-averages/");
   }
 

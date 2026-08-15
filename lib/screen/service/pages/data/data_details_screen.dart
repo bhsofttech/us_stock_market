@@ -21,7 +21,6 @@ class DataDetailsScreen extends StatefulWidget {
 class _DataDetailsScreenState extends State<DataDetailsScreen>
     with TickerProviderStateMixin {
   final UpdateController _updateController = Get.find();
-  final GoogleAdsController _googleAdsController = Get.find();
   FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
   // Modern iOS color palette matching gas_state_wise_price.dart
@@ -77,7 +76,6 @@ class _DataDetailsScreenState extends State<DataDetailsScreen>
     ));
 
     callApi();
-    _googleAdsController.showAds();
     analytics.logScreenView(screenName: widget.title);
 
     // Start animations

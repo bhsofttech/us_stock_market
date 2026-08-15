@@ -20,7 +20,6 @@ class ExpDetailsScreen extends StatefulWidget {
 
 class _ExpDetailsScreenState extends State<ExpDetailsScreen> {
   final UpdateController _updateController = Get.find();
-  final GoogleAdsController _googleAdsController = Get.find();
   FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   final Color primaryBlue = const Color(0xFF007AFF);
   final Color darkBlue = const Color(0xFF0A4B9A);
@@ -29,7 +28,6 @@ class _ExpDetailsScreenState extends State<ExpDetailsScreen> {
   void initState() {
     super.initState();
     callApi();
-    _googleAdsController.showAds();
     analytics.logScreenView(screenName: widget.title);
   }
 

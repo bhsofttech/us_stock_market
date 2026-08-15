@@ -17,7 +17,6 @@ class HistoryPage extends StatefulWidget {
 class _HistoryPageState extends State<HistoryPage>
     with TickerProviderStateMixin {
   final TimeController _timeController = Get.find();
-  final GoogleAdsController _googleAdsController = Get.find();
   final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
   // Modern iOS color palette matching gas_state_wise_price.dart
@@ -136,7 +135,6 @@ class _HistoryPageState extends State<HistoryPage>
     );
 
     if (picked != null && picked != selectedDate) {
-      _googleAdsController.showAds();
       setState(() {
         selectedDate = picked;
       });

@@ -17,7 +17,6 @@ class BornPage extends StatefulWidget {
 class _BornPageState extends State<BornPage> with TickerProviderStateMixin {
   final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   final TimeController _timeController = Get.find();
-  final GoogleAdsController _googleAdsController = Get.find();
 
   // iOS Dark theme color palette
   final Color primaryBlue = const Color(0xFF0A84FF);
@@ -52,7 +51,6 @@ class _BornPageState extends State<BornPage> with TickerProviderStateMixin {
     ));
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _googleAdsController.showAds();
       callApi();
       analytics.logScreenView(screenName: "Famous People Born Today");
       _fadeController.forward();

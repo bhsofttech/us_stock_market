@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
 import 'package:us_stock_market/controller/db_controller.dart';
 import 'package:us_stock_market/controller/eu_fule_controller.dart';
@@ -26,14 +27,9 @@ List<StockData>? cachedbForexFuture;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-      options: const FirebaseOptions(
-    apiKey: 'AIzaSyDhEgxgIP0RmdvGVXE37I4pmsInPBpNDlQ',
-    appId: '1:370827623843:android:090991a890d0dda27dee16',
-    messagingSenderId: '370827623843',
-    projectId: 'us-stock-market-e54ea',
-    storageBucket: 'com.bhinfotech.usstockmarket',
-  ));
+  await Firebase.initializeApp();
+  await MobileAds.instance.initialize();
+
   runApp(MyApp());
 }
 
@@ -84,9 +80,8 @@ class _MyAppState extends State<MyApp> {
 Future<bool> checkConnection() async {
   var connectivityResult = await (Connectivity().checkConnectivity());
 
-  if (connectivityResult.first == ConnectivityResult.mobile) {
-    return true;
-  } else if (connectivityResult.first == ConnectivityResult.wifi) {
+  if (connectivityResult.contains(ConnectivityResult.mobile) ||
+      connectivityResult.contains(ConnectivityResult.wifi)) {
     return true;
   }
   return false;

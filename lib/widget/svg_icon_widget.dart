@@ -25,25 +25,37 @@ class CircleSvgAvatar extends StatelessWidget {
       // CircleAvatar already clips to a circle; we add a bit of padding
       child: ClipRRect(
         borderRadius: BorderRadius.circular(size / 2),
-        child: SvgPicture.network(
-          url,
-          width: size, // safe bounds; actual circle is smaller due to padding
-          height: size,
-          fit: fit,
-          placeholderBuilder: (context) => Container(
-            height: 32,
-            width: 32,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.grey.withOpacity(0.2),
-            ),
-            child: Center(
-              child: Text(stock[0]),
-            ),
-          ),
-          // If the SVG fails to load, show a fallback icon
-          colorFilter: null, // set if you want to tint monochrome SVGs
-        ),
+        child: url.isEmpty
+            ? Container(
+                height: 32,
+                width: 32,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.grey.withOpacity(0.2),
+                ),
+                child: Center(
+                  child: Text(stock.isNotEmpty ? stock[0] : ""),
+                ),
+              )
+            : SvgPicture.network(
+                url,
+                width: size, // safe bounds; actual circle is smaller due to padding
+                height: size,
+                fit: fit,
+                placeholderBuilder: (context) => Container(
+                  height: 32,
+                  width: 32,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.grey.withOpacity(0.2),
+                  ),
+                  child: Center(
+                    child: Text(stock.isNotEmpty ? stock[0] : ""),
+                  ),
+                ),
+                // If the SVG fails to load, show a fallback icon
+                colorFilter: null, // set if you want to tint monochrome SVGs
+              ),
       ),
     );
   }

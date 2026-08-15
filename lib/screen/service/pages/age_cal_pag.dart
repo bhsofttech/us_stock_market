@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:us_stock_market/controller/google_ads_controller.dart';
 
 class AgeCalculatorScreen extends StatefulWidget {
   const AgeCalculatorScreen({
@@ -345,7 +344,6 @@ In $daysUntilBirthday days
       _birthDateController.clear();
       _selectedDateController.clear();
     });
-    Get.find<GoogleAdsController>().showAds();
   }
 
   void _showHistoryDialog() {

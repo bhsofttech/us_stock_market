@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:us_stock_market/controller/db_controller.dart';
-import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/controller/stock_controller.dart';
 import 'package:us_stock_market/main.dart';
 import 'package:us_stock_market/screen/side_menu/side_menu_screen.dart';
@@ -60,7 +59,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    Get.find<GoogleAdsController>().showAds();
 
     // Fetch data for all categories
     dashBordController.loadLargeCapStocks(
@@ -312,21 +310,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final remainingItems = items.skip(1).toList();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       // Todo
-      // Row(
-      //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      //   children: [
-      //     Text(
-      //       title,
-      //       style: const TextStyle(
-      //         fontFamily: 'Roboto',
-      //         fontWeight: FontWeight.w500,
-      //         fontSize: 16,
-      //         color: Color(0xFFFFFFFF),
-      //       ),
-      //     ),
-      //   ],
-      // ),
-      // const SizedBox(height: 8),
+
       Container(
           decoration: BoxDecoration(
             color: const Color(0xFF1C1C1E),
@@ -506,89 +490,82 @@ class _HomeScreenState extends State<HomeScreen> {
                                       .map((entry) {
                                     final i = entry.key;
                                     final item = entry.value;
-                                    return Container(
-                                      width: 200,
-                                      height: 44,
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 4),
-                                      decoration: BoxDecoration(
-                                        color: i.isEven
-                                            ? const Color(0xFF1C1C1E)
-                                            : const Color(0xFF171717),
-                                        border: Border(
-                                          right: const BorderSide(
-                                              color: Color(0xFF2C2C2E),
-                                              width: 1.0),
-                                          bottom: BorderSide(
-                                            color:
-                                                i == remainingItems.length - 1
-                                                    ? Colors.transparent
-                                                    : const Color(0xFF2C2C2E),
-                                            width: 1.0,
+                                    return GestureDetector(
+                                      onTap: () {
+                                        if (item.url.isNotEmpty) {
+                                          // Get.to(() => StockDetailsScreen(stock: item));
+                                        }
+                                      },
+                                      child: Container(
+                                        width: 200,
+                                        height: 44,
+                                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                                        decoration: BoxDecoration(
+                                          color: i.isEven ? const Color(0xFF1C1C1E) : const Color(0xFF171717),
+                                          border: Border(
+                                            right: const BorderSide(color: Color(0xFF2C2C2E), width: 1.0),
+                                            bottom: BorderSide(
+                                              color: i == remainingItems.length - 1 ? Colors.transparent : const Color(0xFF2C2C2E),
+                                              width: 1.0,
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Container(
-                                            decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              boxShadow: [
-                                                BoxShadow(
-                                                  color: Colors.black
-                                                      .withOpacity(0.3),
-                                                  blurRadius: 4,
-                                                  offset: const Offset(0, 2),
-                                                ),
-                                              ],
-                                            ),
-                                            child: CircleSvgAvatar(
-                                              url: item.image,
-                                              size: 28,
-                                              stock: item.symbol,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 4),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(
-                                                  item.shortName,
-                                                  style: const TextStyle(
-                                                    fontFamily: 'Roboto',
-                                                    fontWeight: FontWeight.w500,
-                                                    fontSize: 12,
-                                                    color: Color(0xFFFFFFFF),
-                                                    letterSpacing: -0.2,
+                                        child: Row(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    color: Colors.black.withOpacity(0.3),
+                                                    blurRadius: 4,
+                                                    offset: const Offset(0, 2),
                                                   ),
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  maxLines: 1,
-                                                ),
-                                                const SizedBox(height: 0),
-                                                Text(
-                                                  item.symbol,
-                                                  style: const TextStyle(
-                                                    fontFamily: 'Roboto',
-                                                    fontWeight: FontWeight.w400,
-                                                    fontSize: 9,
-                                                    color: Color(0xFF8E8E93),
-                                                    letterSpacing: -0.2,
-                                                  ),
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  maxLines: 2,
-                                                ),
-                                              ],
+                                                ],
+                                              ),
+                                              child: CircleSvgAvatar(
+                                                url: item.image,
+                                                size: 28,
+                                                stock: item.symbol,
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                            const SizedBox(width: 4),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
+                                                  Text(
+                                                    item.shortName,
+                                                    style: const TextStyle(
+                                                      fontFamily: 'Roboto',
+                                                      fontWeight: FontWeight.w500,
+                                                      fontSize: 12,
+                                                      color: Color(0xFFFFFFFF),
+                                                      letterSpacing: -0.2,
+                                                    ),
+                                                    overflow: TextOverflow.ellipsis,
+                                                    maxLines: 1,
+                                                  ),
+                                                  const SizedBox(height: 0),
+                                                  Text(
+                                                    item.symbol,
+                                                    style: const TextStyle(
+                                                      fontFamily: 'Roboto',
+                                                      fontWeight: FontWeight.w400,
+                                                      fontSize: 9,
+                                                      color: Color(0xFF8E8E93),
+                                                      letterSpacing: -0.2,
+                                                    ),
+                                                    overflow: TextOverflow.ellipsis,
+                                                    maxLines: 2,
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                       ),
                                     );
                                   }).toList(),
@@ -611,56 +588,39 @@ class _HomeScreenState extends State<HomeScreen> {
                                         final i = entry.key;
                                         final item = entry.value;
 
-                                        return Container(
-                                          height: 44,
-                                          decoration: BoxDecoration(
-                                            color: i.isEven
-                                                ? const Color(0xFF1C1C1E)
-                                                : const Color(0xFF171717),
-                                            border: Border(
-                                              bottom: BorderSide(
-                                                color: i ==
-                                                        remainingItems.length -
-                                                            1
-                                                    ? Colors.transparent
-                                                    : const Color(0xFF2C2C2E),
-                                                width: 1.0,
+                                        return GestureDetector(
+                                          onTap: () {
+                                            if (item.url.isNotEmpty) {
+                                              // Get.to(() => StockDetailsScreen(stock: item));
+                                            }
+                                          },
+                                          child: Container(
+                                            height: 44,
+                                            decoration: BoxDecoration(
+                                              color: i.isEven ? const Color(0xFF1C1C1E) : const Color(0xFF171717),
+                                              border: Border(
+                                                bottom: BorderSide(
+                                                  color: i == remainingItems.length - 1 ? Colors.transparent : const Color(0xFF2C2C2E),
+                                                  width: 1.0,
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                          child: Row(
-                                            children: [
-                                              _buildDataCell(
-                                                  item.price, colWidth, i),
-                                              _buildChangeCell(
-                                                  item.changePercent,
-                                                  colWidth,
-                                                  i),
-                                              _buildDataCell(
-                                                  item.volume, colWidth, i),
-                                              _buildDataCell(
-                                                  item.relativeVolume,
-                                                  colWidth,
-                                                  i),
-                                              _buildDataCell(
-                                                  item.marketCap, colWidth, i),
-                                              if (categoryKey != 'futures') ...[
-                                                _buildDataCell(
-                                                    item.peRatio, colWidth, i),
-                                                _buildDataCell(item.epsDilTTM,
-                                                    colWidth, i),
-                                                _buildDataCell(
-                                                    item.epsDilGrowthYoY,
-                                                    colWidth,
-                                                    i),
-                                                _buildDataCell(
-                                                    item.dividendYield,
-                                                    colWidth,
-                                                    i),
-                                                _buildDataCell(
-                                                    item.sector, colWidth, i),
+                                            child: Row(
+                                              children: [
+                                                _buildDataCell(item.price, colWidth, i),
+                                                _buildChangeCell(item.changePercent, colWidth, i),
+                                                _buildDataCell(item.volume, colWidth, i),
+                                                _buildDataCell(item.relativeVolume, colWidth, i),
+                                                _buildDataCell(item.marketCap, colWidth, i),
+                                                if (categoryKey != 'futures') ...[
+                                                  _buildDataCell(item.peRatio, colWidth, i),
+                                                  _buildDataCell(item.epsDilTTM, colWidth, i),
+                                                  _buildDataCell(item.epsDilGrowthYoY, colWidth, i),
+                                                  _buildDataCell(item.dividendYield, colWidth, i),
+                                                  _buildDataCell(item.sector, colWidth, i),
+                                                ],
                                               ],
-                                            ],
+                                            ),
                                           ),
                                         );
                                       }).toList(),

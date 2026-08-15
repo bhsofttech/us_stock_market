@@ -162,7 +162,9 @@ class StockController extends GetxController {
 
   void loadIndices(String url) async {
     indicesFuture.value = fetchIndices(url);
-    cachedbIndicesFuture = await indicesFuture.value;
+    try {
+      cachedbIndicesFuture = await indicesFuture.value;
+    } catch (e) {}
     update();
   }
 
@@ -246,7 +248,9 @@ class StockController extends GetxController {
 
   void loadFutures(String url) async {
     futuresFuture.value = fetchFutures(url);
-    cachedbfuturesFuture = await futuresFuture.value;
+    try {
+      cachedbfuturesFuture = await futuresFuture.value;
+    } catch (e) {}
     update();
   }
 
@@ -399,7 +403,9 @@ class StockController extends GetxController {
 
   void loadETF(String url) async {
     etfFuture.value = fetchETF(url);
-    cachedbETFFuture = await etfFuture.value;
+    try {
+      cachedbETFFuture = await etfFuture.value;
+    } catch (e) {}
     update();
   }
 
@@ -482,7 +488,9 @@ class StockController extends GetxController {
 
   void loadForex(String url) async {
     forexFuture.value = fetchForex(url);
-    cachedbForexFuture = await forexFuture.value;
+    try {
+      cachedbForexFuture = await forexFuture.value;
+    } catch (e) {}
     update();
   }
 

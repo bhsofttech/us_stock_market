@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/controller/stock_controller.dart';
 import 'package:us_stock_market/main.dart';
 import 'package:us_stock_market/widget/snap_helper_widget.dart';
@@ -26,7 +25,6 @@ class _IndicesScreenState extends State<IndicesScreen> {
   @override
   void initState() {
     super.initState();
-        Get.find<GoogleAdsController>().showAds();
 
     // stockController
     //     .fetchIndices("https://in.tradingview.com/markets/indices/quotes-us/");

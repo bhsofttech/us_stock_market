@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:us_stock_market/controller/eu_fule_controller.dart';
-import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/widget/data_widget.dart';
 
 
@@ -83,7 +82,6 @@ class _EuLpgPriceScreenState extends State<EuLpgPriceScreen>
   }
 
   Future<void> callApi() async {
-    Get.find<GoogleAdsController>().showAds();
     await _fuelController.fetchFuelPrice(endPoint: "");
     _animationController.forward();
   }

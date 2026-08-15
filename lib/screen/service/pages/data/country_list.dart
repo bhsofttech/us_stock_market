@@ -13,14 +13,12 @@ class CountryListScreen extends StatefulWidget {
 }
 
 class _CountryListScreenState extends State<CountryListScreen> {
-  final GoogleAdsController _googleAdsController = Get.find();
   final Color primaryBlue = const Color(0xFF007AFF); // iOS system blue
   final Color darkBlue = const Color(0xFF0A4B9A); // Darker blue variant
 
   @override
   void initState() {
     super.initState();
-    _googleAdsController.showAds();
   }
 
   @override

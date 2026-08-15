@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/screen/service/pages/europe/eu_car_prices.dart';
 
 class CarDetailsScreen extends StatefulWidget {
@@ -31,7 +30,6 @@ class _CarDetailsScreenState extends State<CarDetailsScreen>
   @override
   void initState() {
     super.initState();
-    Get.find<GoogleAdsController>().showAds();
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 1200),
       vsync: this,

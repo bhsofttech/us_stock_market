@@ -15,7 +15,7 @@ class GoogleAdsController extends GetxController {
   final bannerAndroid = "";
   final interAndroid = "";
   final nativeAndroid = "";
-  final rewardedAndroid = "ca-app-pub-4630063238239050/9931433165";
+  final rewardedAndroid = "ca-app-pub-7607496841690412/6462406497";
   final appOpenAndroid = "";
 
   final banneriOSTest = '';
@@ -32,7 +32,7 @@ class GoogleAdsController extends GetxController {
 
   // Increment count variable value on every button tap action.
 
-  int noOfCount = 5;
+  int noOfCount = 3;
   int count = 0;
   RxBool isShow = true.obs;
 
@@ -40,68 +40,78 @@ class GoogleAdsController extends GetxController {
   void showAds() {
     count += 1;
     if (count % noOfCount == 0) {
-      showAdmobRewarded();
+     // showAdmobRewarded();
     }
   }
 
   RewardedAd? _rewardedAd;
+  int _numRewardedLoadAttempts = 0;
 
   //----------------------------------Create Google Rewarded Ad---------------------------------//
-  void loadAdMobRewardedAd() {
-    RewardedAd.load(
-      adUnitId: getRewrededId(),
-      request: const AdRequest(),
-      rewardedAdLoadCallback: RewardedAdLoadCallback(
-        onAdLoaded: (RewardedAd ad) {
-          debugPrint('==================$ad loaded================');
-          _rewardedAd = ad;
-          _rewardedAd?.setImmersiveMode(true);
-        },
-        onAdFailedToLoad: (LoadAdError error) {
-          debugPrint(
-              'Rewarded: Ad load failed (code=${error.code} message=${error.message})');
-          Future.delayed(
-            const Duration(milliseconds: 500),
-            () {
-              loadAdMobRewardedAd();
-            },
-          );
-        },
-      ),
-    );
-  }
+  // void loadAdMobRewardedAd() {
+  //   RewardedAd.load(
+  //     adUnitId: getRewrededId(),
+  //     request: const AdRequest(),
+  //     rewardedAdLoadCallback: RewardedAdLoadCallback(
+  //       onAdLoaded: (RewardedAd ad) {
+  //         debugPrint('==================$ad loaded================');
+  //         _rewardedAd = ad;
+  //         _numRewardedLoadAttempts = 0;
+
+  //         _rewardedAd?.setImmersiveMode(true);
+  //       },
+  //       onAdFailedToLoad: (LoadAdError error) {
+  //         debugPrint(
+  //             'Rewarded: Ad load failed (code=${error.code} message=${error.message})');
+  //         _numRewardedLoadAttempts += 1;
+  //         _rewardedAd = null;
+  //         if (_numRewardedLoadAttempts < 3) {
+  //           Future.delayed(
+  //             const Duration(milliseconds: 500),
+  //             () {
+  //               loadAdMobRewardedAd();
+  //             },
+  //           );
+  //         }
+  //       },
+  //     ),
+  //   );
+  // }
 
   //! ________________________________________ Load Rewarded Ad ________________________________________________________
-  void showAdmobRewarded() {
-    if (_rewardedAd == null) {
-      debugPrint("Warning: attempt to show rewarded before loaded.");
-      return;
-    }
-    _rewardedAd?.fullScreenContentCallback = FullScreenContentCallback(
-      onAdShowedFullScreenContent: (RewardedAd ad) =>
-          debugPrint('$ad onAdShowedFullScreenContent.'),
-      onAdDismissedFullScreenContent: (RewardedAd ad) {
-        debugPrint('$ad onAdDismissedFullScreenContent.');
-        ad.dispose();
-        loadAdMobRewardedAd();
-      },
-      onAdFailedToShowFullScreenContent: (RewardedAd ad, AdError error) {
-        ad.dispose();
-        debugPrint(
-            'Rewarded: Ad load failed (code=${error.code} message=${error.message})');
-        Future.delayed(const Duration(milliseconds: 500), () {
-          loadAdMobRewardedAd();
-        });
-      },
-      onAdImpression: (RewardedAd ad) => debugPrint('$ad impression occurred.'),
-    );
+  // void showAdmobRewarded() {
+  //   if (_rewardedAd == null) {
+  //     debugPrint("Warning: attempt to show rewarded before loaded.");
+  //     return;
+  //   }
+  //   _rewardedAd?.fullScreenContentCallback = FullScreenContentCallback(
+  //     onAdShowedFullScreenContent: (RewardedAd ad) =>
+  //         debugPrint('$ad onAdShowedFullScreenContent.'),
+  //     onAdDismissedFullScreenContent: (RewardedAd ad) {
+  //       debugPrint('$ad onAdDismissedFullScreenContent.');
+  //       ad.dispose();
+  //       loadAdMobRewardedAd();
+  //     },
+  //     onAdFailedToShowFullScreenContent: (RewardedAd ad, AdError error) {
+  //       ad.dispose();
+  //       debugPrint(
+  //           'Rewarded: Ad load failed (code=${error.code} message=${error.message})');
+  //       _numRewardedLoadAttempts += 1;
+  //       if (_numRewardedLoadAttempts < 3) {
+  //         Future.delayed(const Duration(milliseconds: 500), () {
+  //           loadAdMobRewardedAd();
+  //         });
+  //       }
+  //     },
+  //     onAdImpression: (RewardedAd ad) => debugPrint('$ad impression occurred.'),
+  //   );
 
-    _rewardedAd?.show(
-        onUserEarnedReward: (AdWithoutView ad, RewardItem rewardItem) {
-      debugPrint("reward the user for watching an ad");
-    });
-    _rewardedAd = null;
-  }
+  //   _rewardedAd?.show(
+  //       onUserEarnedReward: (AdWithoutView ad, RewardItem rewardItem) {
+  //     debugPrint("reward the user for watching an ad");
+  //   });
+  //   _rewardedAd = null;
+  // }
 
   //----------------------------- App opne Ads -------------------------------//
 

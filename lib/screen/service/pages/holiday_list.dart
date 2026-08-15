@@ -19,7 +19,6 @@ class HoliDayPage extends StatefulWidget {
 class _HoliDayPageState extends State<HoliDayPage>
     with TickerProviderStateMixin {
   final TimeController _timeController = Get.find();
-  final GoogleAdsController _googleAdsController = Get.find();
   final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
   // iOS Dark theme color palette
@@ -56,7 +55,6 @@ class _HoliDayPageState extends State<HoliDayPage>
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       callApi();
-      _googleAdsController.showAds();
       analytics.logScreenView(
           screenName: "${widget.countryInfo.country} Holidays");
       _fadeController.forward();

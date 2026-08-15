@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:us_stock_market/controller/eu_fule_controller.dart';
-import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/widget/data_widget.dart';
 
 class EUGasolinePriceScreen extends StatefulWidget {
@@ -78,7 +77,6 @@ class _EUGasolinePriceScreenState extends State<EUGasolinePriceScreen>
   }
 
   Future<void> callApi() async {
-    Get.find<GoogleAdsController>().showAds();
     await _fuelController.fetchFuelPrice(endPoint: "");
     _animationController.forward();
   }

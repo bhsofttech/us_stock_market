@@ -3,7 +3,6 @@ import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/screen/gas/gas_controller.dart';
 import 'package:us_stock_market/screen/gas/gas_info.dart';
 
@@ -41,7 +40,6 @@ class _GasStateWiseGasPriceState extends State<GasStateWisePrice> {
   }
 
   Future<void> callApi() async {
-    Get.find<GoogleAdsController>().showAds();
     await _gasController.fetchGasDetailsPrice(endPoint: widget.gasinfo.link);
   }
 

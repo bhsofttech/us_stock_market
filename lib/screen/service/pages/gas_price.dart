@@ -15,7 +15,6 @@ class GasPrice extends StatefulWidget {
 
 class _GasPriceState extends State<GasPrice> {
   final GasController _gasController = Get.find();
-  final GoogleAdsController _googleAdsController = Get.find();
 
   // Modern iOS color palette
   final Color primaryBlue = const Color(0xFF007AFF);
@@ -36,8 +35,6 @@ class _GasPriceState extends State<GasPrice> {
   }
 
   Future<void> callApi() async {
-    _googleAdsController.showAds();
-    _googleAdsController.isShow.value = false;
     await _gasController.fetchGasPrice(endPoint: "/state-gas-price-averages/");
   }
 

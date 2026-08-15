@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/screen/gas/gas_price.dart';
 import 'package:us_stock_market/screen/other/home_screen.dart';
 import 'package:us_stock_market/screen/bonds/bond_categories_screen.dart';
@@ -31,6 +34,7 @@ class _HomeSetUpScreenState extends State<HomeSetUpScreen> {
   ];
 
   void _onItemTapped(int index) {
+    Get.find<GoogleAdsController>().showAds();
     setState(() {
       _selectedIndex = index;
     });

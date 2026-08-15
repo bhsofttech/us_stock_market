@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/screen/gas/gas_controller.dart';
 import 'package:us_stock_market/widget/data_widget.dart';
 
@@ -47,7 +46,6 @@ class _DesialPriceState extends State<DesialPrice>
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       callApi();
-      Get.find<GoogleAdsController>().showAds();
     });
   }
 
