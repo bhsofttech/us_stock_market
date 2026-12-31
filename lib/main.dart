@@ -25,7 +25,7 @@ List<StockData>? cachedbETFFuture;
 List<StockData>? cachedbfuturesFuture;
 List<StockData>? cachedbForexFuture;
 
-const bool isTestMode = true;
+const bool isTestMode = false;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

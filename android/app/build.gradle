@@ -84,7 +84,7 @@ flutter {
 }
 
 dependencies {
-  implementation "org.jetbrains.kotlin:kotlin-stdlib:2.1.0"
+  implementation "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
   implementation "com.google.firebase:firebase-analytics"
   implementation "com.google.firebase:firebase-messaging:22.0.0"
   implementation platform('com.google.firebase:firebase-bom:31.2.2')

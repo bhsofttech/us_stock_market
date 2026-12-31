@@ -30,7 +30,9 @@ class GoogleAdsController extends GetxController {
           ? 'ca-app-pub-3940256099942544/1033173712'
           : 'ca-app-pub-3940256099942544/4411468910';
     } else {
-      return Platform.isAndroid ? '' : 'ca-app-pub-xxxxxxxx/interstitial_ios ';
+      return Platform.isAndroid
+          ? 'ca-app-pub-4857667495362688/4594756940'
+          : 'ca-app-pub-xxxxxxxx/interstitial_ios ';
     }
   }
 
@@ -68,7 +70,7 @@ class GoogleAdsController extends GetxController {
   }
 
   /// 🧠 CENTRALIZED NAVIGATION
- void navigateWithAd({Widget? nextPage, VoidCallback? onAction}) {
+  void navigateWithAd({Widget? nextPage, VoidCallback? onAction}) {
     _navigationCount++;
 
     /// Load Ads if missing or not already loading
