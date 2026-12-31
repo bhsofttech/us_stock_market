@@ -24,7 +24,6 @@ class _StockListScreenState extends State<StockListScreen> {
   void initState() {
     super.initState();
 
-    Get.find<GoogleAdsController>().showAds();
     stockController.fetchStocks(widget.url);
 
     // sync vertical

@@ -34,9 +34,13 @@ class _HomeSetUpScreenState extends State<HomeSetUpScreen> {
   ];
 
   void _onItemTapped(int index) {
-    Get.find<GoogleAdsController>().showAds();
-    setState(() {
-      _selectedIndex = index;
+    if (index == _selectedIndex) {
+      return;
+    }
+    Get.find<GoogleAdsController>().navigateWithAd(onAction: () {
+      setState(() {
+        _selectedIndex = index;
+      });
     });
   }
 

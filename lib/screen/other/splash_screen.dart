@@ -21,7 +21,6 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
-  //  Get.find<GoogleAdsController>().loadAdMobRewardedAd();
     // Initialize animation controller with longer duration for smoother effect
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 1500),

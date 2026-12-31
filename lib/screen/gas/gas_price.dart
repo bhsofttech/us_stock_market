@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/screen/gas/gas_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -139,12 +140,10 @@ class _GasPriceState extends State<GasPrice> {
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
-          onTap: () => Get.to(
-            () => GasStateWisePrice(
-              gasinfo: _gasController.gasInfo[index],
-            ),
-            transition: Transition.cupertino,
-          ),
+          onTap: () => Get.find<GoogleAdsController>().navigateWithAd(
+              nextPage: GasStateWisePrice(
+            gasinfo: _gasController.gasInfo[index],
+          )),
           child: Padding(
             padding:
                 const EdgeInsets.all(16), // Reduced padding for compact card

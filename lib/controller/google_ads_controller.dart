@@ -2,116 +2,120 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:us_stock_market/main.dart';
 
 class GoogleAdsController extends GetxController {
-  final isForTest = false;
-  //! Change this value to false when generating signed apk to upload on store.
-  final bannerAndroidTest = 'ca-app-pub-3940256099942544/6300978111';
-  final interAndroidTest = 'ca-app-pub-3940256099942544/1033173712';
-  final nativeAndroidTest = 'ca-app-pub-3940256099942544/2247696110';
-  final rewardedAndroidTest = "ca-app-pub-3940256099942544/5224354917";
-  final appOpenAndroidTest = "ca-app-pub-3940256099942544/9257395921";
+  // Change this value to false when generating signed apk to upload on store.
 
-  final bannerAndroid = "";
-  final interAndroid = "";
-  final nativeAndroid = "";
-  final rewardedAndroid = "ca-app-pub-7607496841690412/6462406497";
-  final appOpenAndroid = "";
+  static const int navigationFrequency = 3;
+  static const int maxFailedLoadAttempts = 3;
 
-  final banneriOSTest = '';
-  final interiOSTest = '';
-  final nativeiOSTest = '';
-  final rewardediOSTest = "";
-  final appOpenIosTest = "";
+  InterstitialAd? _interstitialAd;
+  bool _isLoading = false;
+  int _failedAttempts = 0;
+  int _navigationCount = 0;
 
-  final banneriOS = "";
-  final interiOS = "";
-  final nativeiOS = "";
-  final rewardediOS = "";
-  final appOpeniOS = "";
+  final AdRequest _request = const AdRequest();
 
-  // Increment count variable value on every button tap action.
+  @override
+  void onInit() {
+    super.onInit();
+    loadInterstitialAd();
+  }
 
-  int noOfCount = 3;
-  int count = 0;
-  RxBool isShow = true.obs;
-
-  // Show ads
-  void showAds() {
-    count += 1;
-    if (count % noOfCount == 0) {
-     // showAdmobRewarded();
+  /// 🎯 Ad Unit ID
+  String get interstitialAdUnitId {
+    if (isTestMode) {
+      return Platform.isAndroid
+          ? 'ca-app-pub-3940256099942544/1033173712'
+          : 'ca-app-pub-3940256099942544/4411468910';
+    } else {
+      return Platform.isAndroid ? '' : 'ca-app-pub-xxxxxxxx/interstitial_ios ';
     }
   }
 
-  RewardedAd? _rewardedAd;
-  int _numRewardedLoadAttempts = 0;
+  /// ✅ Load Interstitial Ad
+  void loadInterstitialAd() {
+    if (_isLoading || _interstitialAd != null) return;
 
-  //----------------------------------Create Google Rewarded Ad---------------------------------//
-  // void loadAdMobRewardedAd() {
-  //   RewardedAd.load(
-  //     adUnitId: getRewrededId(),
-  //     request: const AdRequest(),
-  //     rewardedAdLoadCallback: RewardedAdLoadCallback(
-  //       onAdLoaded: (RewardedAd ad) {
-  //         debugPrint('==================$ad loaded================');
-  //         _rewardedAd = ad;
-  //         _numRewardedLoadAttempts = 0;
+    _isLoading = true;
 
-  //         _rewardedAd?.setImmersiveMode(true);
-  //       },
-  //       onAdFailedToLoad: (LoadAdError error) {
-  //         debugPrint(
-  //             'Rewarded: Ad load failed (code=${error.code} message=${error.message})');
-  //         _numRewardedLoadAttempts += 1;
-  //         _rewardedAd = null;
-  //         if (_numRewardedLoadAttempts < 3) {
-  //           Future.delayed(
-  //             const Duration(milliseconds: 500),
-  //             () {
-  //               loadAdMobRewardedAd();
-  //             },
-  //           );
-  //         }
-  //       },
-  //     ),
-  //   );
-  // }
+    InterstitialAd.load(
+      adUnitId: interstitialAdUnitId,
+      request: _request,
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (ad) {
+          _interstitialAd = ad;
+          _failedAttempts = 0;
+          _isLoading = false;
+          debugPrint('================== InterstitialAd loaded ==========');
+        },
+        onAdFailedToLoad: (error) {
+          _interstitialAd = null;
+          _isLoading = false;
+          _failedAttempts++;
 
-  //! ________________________________________ Load Rewarded Ad ________________________________________________________
-  // void showAdmobRewarded() {
-  //   if (_rewardedAd == null) {
-  //     debugPrint("Warning: attempt to show rewarded before loaded.");
-  //     return;
-  //   }
-  //   _rewardedAd?.fullScreenContentCallback = FullScreenContentCallback(
-  //     onAdShowedFullScreenContent: (RewardedAd ad) =>
-  //         debugPrint('$ad onAdShowedFullScreenContent.'),
-  //     onAdDismissedFullScreenContent: (RewardedAd ad) {
-  //       debugPrint('$ad onAdDismissedFullScreenContent.');
-  //       ad.dispose();
-  //       loadAdMobRewardedAd();
-  //     },
-  //     onAdFailedToShowFullScreenContent: (RewardedAd ad, AdError error) {
-  //       ad.dispose();
-  //       debugPrint(
-  //           'Rewarded: Ad load failed (code=${error.code} message=${error.message})');
-  //       _numRewardedLoadAttempts += 1;
-  //       if (_numRewardedLoadAttempts < 3) {
-  //         Future.delayed(const Duration(milliseconds: 500), () {
-  //           loadAdMobRewardedAd();
-  //         });
-  //       }
-  //     },
-  //     onAdImpression: (RewardedAd ad) => debugPrint('$ad impression occurred.'),
-  //   );
+          debugPrint('InterstitialAd failed to load: $error');
 
-  //   _rewardedAd?.show(
-  //       onUserEarnedReward: (AdWithoutView ad, RewardItem rewardItem) {
-  //     debugPrint("reward the user for watching an ad");
-  //   });
-  //   _rewardedAd = null;
-  // }
+          if (_failedAttempts < maxFailedLoadAttempts) {
+            Future.delayed(const Duration(seconds: 3), () {
+              loadInterstitialAd();
+            });
+          }
+        },
+      ),
+    );
+  }
+
+  /// 🧠 CENTRALIZED NAVIGATION
+ void navigateWithAd({Widget? nextPage, VoidCallback? onAction}) {
+    _navigationCount++;
+
+    /// Load Ads if missing or not already loading
+    if (_interstitialAd == null && !_isLoading) {
+      loadInterstitialAd();
+    }
+
+    if (_navigationCount >= navigationFrequency && _interstitialAd != null) {
+      _navigationCount = 0;
+      _showInterstitial(nextPage: nextPage, onAction: onAction);
+    } else {
+      if (nextPage != null) {
+        Get.to(nextPage);
+      } else {
+        onAction?.call();
+      }
+    }
+  }
+
+  /// 📺 SHOW INTERSTITIAL
+  void _showInterstitial({Widget? nextPage, VoidCallback? onAction}) {
+    final ad = _interstitialAd;
+    _interstitialAd = null;
+
+    ad!.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        if (nextPage != null) {
+          Get.to(nextPage);
+        } else {
+          onAction?.call();
+        }
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        ad.dispose();
+        if (nextPage != null) {
+          Get.to(nextPage);
+        } else {
+          onAction?.call();
+        }
+      },
+    );
+
+    ad.show();
+  }
+
+  void showAds() {}
 
   //----------------------------- App opne Ads -------------------------------//
 
@@ -119,7 +123,7 @@ class GoogleAdsController extends GetxController {
 
   // Future<void> loadAppOpenAd() async {
   //   AppOpenAd.load(
-  //     adUnitId: getAppOpneId(), // test id
+  //     adUnitId: appOpenAdUnitId, // test id
   //     request: const AdRequest(),
   //     adLoadCallback: AppOpenAdLoadCallback(
   //       onAdLoaded: (ad) {
@@ -156,137 +160,11 @@ class GoogleAdsController extends GetxController {
   //   _appOpenAd!.show();
   // }
 
-//----------------------------------------------------------------------------//
-
-//  BannerAd? bannerAd;
-  // ------------------------------- Banner ads ------------------------------//
-  // Future<void> loadBannerAds() async {
-  //   BannerAd(
-  //     adUnitId: getBannerId(),
-  //     request: const AdRequest(),
-  //     size: AdSize.banner,
-  //     listener: BannerAdListener(
-  //       onAdLoaded: (ad) {
-  //         bannerAd = ad as BannerAd;
-  //         update(["Banner"]);
-  //       },
-  //       onAdFailedToLoad: (ad, err) {
-  //         print('Failed to load a banner ad: ${err.message}');
-  //         ad.dispose();
-  //       },
-  //     ),
-  //   ).load();
-  // }
-
-  //---------------------------CreateInterstitial Ad-------------------------//
-  // InterstitialAd? _interstitialAd;
-  // int _numInterstitialLoadAttempts = 0;
-
-  // void createInterstitialAd() {
-  //   InterstitialAd.load(
-  //     adUnitId: getInterId(),
-  //     request: const AdRequest(
-  //       keywords: <String>['foo', 'bar'],
-  //       contentUrl: 'http://foo.com/bar.html',
-  //       nonPersonalizedAds: true,
-  //     ),
-  //     adLoadCallback: InterstitialAdLoadCallback(
-  //       onAdLoaded: (InterstitialAd ad) {
-  //         debugPrint('==================$ad loaded================');
-  //         _interstitialAd = ad;
-  //         _numInterstitialLoadAttempts = 0;
-  //         _interstitialAd?.setImmersiveMode(true);
-  //       },
-  //       onAdFailedToLoad: (LoadAdError error) {
-  //         debugPrint(
-  //             '=============InterstitialAd failed to load: $error.==============');
-  //         _numInterstitialLoadAttempts += 1;
-  //         _interstitialAd = null;
-  //         if (_numInterstitialLoadAttempts < 3) {
-  //           createInterstitialAd();
-  //         }
-  //       },
-  //     ),
-  //   );
-  // }
-
-  //--------------------------- Show Interstitial Ad-------------------------//
-
-  // void showInterstitialAd() {
-  //   if (_interstitialAd == null) {
-  //     debugPrint('Warning: attempt to show interstitial before loaded.');
-  //     return;
+  // String get appOpenAdUnitId {
+  //   if (isTestMode) {
+  //     return Platform.isAndroid ? 'ca-app-pub-3940256099942544/9257395921' : '';
+  //   } else {
+  //     return Platform.isAndroid ? 'ca-app-pub-4630063238239050/8001824340' : '';
   //   }
-  //   _interstitialAd?.fullScreenContentCallback = FullScreenContentCallback(
-  //       onAdShowedFullScreenContent: (InterstitialAd ad) =>
-  //           debugPrint('ad onAdShowedFullScreenContent.'),
-  //       onAdDismissedFullScreenContent: (InterstitialAd ad) {
-  //         debugPrint(
-  //             "******************** onAdDismissedFullScreenContent *******************************");
-  //         debugPrint('$ad onAdDismissedFullScreenContent.');
-  //         ad.dispose();
-  //         createInterstitialAd();
-  //       },
-  //       onAdFailedToShowFullScreenContent: (InterstitialAd ad, AdError error) {
-  //         ad.dispose();
-  //         createInterstitialAd();
-  //       },
-  //       onAdWillDismissFullScreenContent: (InterstitialAd ad) {
-  //         debugPrint("onAdWillDismissFullScreenContent");
-  //       });
-
-  //   _interstitialAd?.show();
-  //   _interstitialAd = null;
-  // }
-
-  // Helper methods
-  // String getBannerId() {
-  //   return Platform.isAndroid
-  //       ? isForTest
-  //           ? bannerAndroidTest
-  //           : bannerAndroid
-  //       : isForTest
-  //           ? banneriOSTest
-  //           : banneriOS;
-  // }
-
-  // String getInterId() {
-  //   return Platform.isAndroid
-  //       ? isForTest
-  //           ? interAndroidTest
-  //           : interAndroid
-  //       : isForTest
-  //           ? interiOSTest
-  //           : interiOS;
-  // }
-
-  // String getNativeId() {
-  //   return Platform.isAndroid
-  //       ? isForTest
-  //           ? nativeAndroidTest
-  //           : nativeAndroid
-  //       : isForTest
-  //           ? nativeiOSTest
-  //           : nativeiOS;
-  // }
-
-  String getRewrededId() {
-    return Platform.isAndroid
-        ? isForTest
-            ? rewardedAndroidTest
-            : rewardedAndroid
-        : isForTest
-            ? rewardediOSTest
-            : rewardediOS;
-  }
-
-  // String getAppOpneId() {
-  //   return Platform.isAndroid
-  //       ? isForTest
-  //           ? appOpenAndroidTest
-  //           : appOpenAndroid
-  //       : isForTest
-  //           ? appOpenIosTest
-  //           : appOpeniOS;
   // }
 }

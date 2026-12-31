@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/screen/stocks/stock_list_screen.dart';
 
 class StockCategoriesScreen extends StatelessWidget {
@@ -16,152 +17,152 @@ class StockCategoriesScreen extends StatelessWidget {
     StockCategory(
       title: "Top gainers",
       icon: Icons.trending_up,
-      color:const Color(0xFF30D158), // iOS Dark theme green
+      color: const Color(0xFF30D158), // iOS Dark theme green
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-gainers/',
     ),
     StockCategory(
       title: "Biggest losers",
       icon: Icons.trending_down,
-      color:const Color(0xFFFF453A), // iOS Dark theme red
+      color: const Color(0xFFFF453A), // iOS Dark theme red
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-losers/',
     ),
     StockCategory(
       title: "All Time High",
       icon: Icons.nightlight_round,
-      color:const Color(0xFFAF52DE), // iOS Dark theme purple
+      color: const Color(0xFFAF52DE), // iOS Dark theme purple
       route: 'https://in.tradingview.com/markets/stocks-usa/market-movers-ath/',
     ),
     StockCategory(
       title: "All Time Low",
       icon: Icons.bedtime,
-      color:const Color(0xFF5E5CE6), // iOS Dark theme indigo
+      color: const Color(0xFF5E5CE6), // iOS Dark theme indigo
       route: 'https://in.tradingview.com/markets/stocks-usa/market-movers-atl/',
     ),
     StockCategory(
       title: "52 Week High",
       icon: Icons.bedtime,
-      color:const Color(0xFFFF2D55), // iOS Dark theme pink
+      color: const Color(0xFFFF2D55), // iOS Dark theme pink
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-52wk-high/',
     ),
     StockCategory(
       title: "52 Week Low",
       icon: Icons.emoji_events,
-      color:const Color(0xFFFF9F0A), // iOS Dark theme amber
+      color: const Color(0xFFFF9F0A), // iOS Dark theme amber
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-52wk-low/',
     ),
     StockCategory(
       title: "Large-cap",
       icon: Icons.business,
-      color:const Color(0xFFBF5AF2), // iOS Dark theme purple
+      color: const Color(0xFFBF5AF2), // iOS Dark theme purple
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-large-cap/',
     ),
     StockCategory(
       title: "Small-cap",
       icon: Icons.business_center,
-      color:const Color(0xFFFF9500), // iOS Dark theme orange
+      color: const Color(0xFFFF9500), // iOS Dark theme orange
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-small-cap/',
     ),
     StockCategory(
       title: "Largest-Employers",
       icon: Icons.attach_money,
-      color:const Color(0xFF00C4B4), // iOS Dark theme teal
+      color: const Color(0xFF00C4B4), // iOS Dark theme teal
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-largest-employers/',
     ),
     StockCategory(
       title: "High Dividend",
       icon: Icons.bar_chart,
-      color:const Color(0xFF5856D6), // iOS Dark theme indigo
+      color: const Color(0xFF5856D6), // iOS Dark theme indigo
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-high-dividend/',
     ),
     StockCategory(
       title: "Highest Net Income",
       icon: Icons.show_chart,
-      color:const Color(0xFFFF375F), // iOS Dark theme pink
+      color: const Color(0xFFFF375F), // iOS Dark theme pink
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-highest-net-income/',
     ),
     StockCategory(
       title: "Highest Cash",
       icon: Icons.arrow_upward,
-      color:const Color(0xFF30D158), // iOS Dark theme green
+      color: const Color(0xFF30D158), // iOS Dark theme green
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-highest-cash/',
     ),
     StockCategory(
       title: "Highest Profit Per Employee",
       icon: Icons.arrow_downward,
-      color:const Color(0xFFFF453A), // iOS Dark theme red
+      color: const Color(0xFFFF453A), // iOS Dark theme red
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-highest-profit-per-employee/',
     ),
     StockCategory(
       title: "highest Revenue Per Employee",
       icon: Icons.star,
-      color:const Color(0xFFFF9F0A), // iOS Dark theme amber
+      color: const Color(0xFFFF9F0A), // iOS Dark theme amber
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-highest-revenue-per-employee/',
     ),
     StockCategory(
       title: "Most Active",
       icon: Icons.warning,
-      color:const Color(0xFFFF3B30), // iOS Dark theme deep orange
+      color: const Color(0xFFFF3B30), // iOS Dark theme deep orange
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-active/',
     ),
     StockCategory(
       title: "Pre Market Gainers",
       icon: Icons.volume_up,
-      color:const Color(0xFF8E8E93), // iOS Dark theme grey
+      color: const Color(0xFF8E8E93), // iOS Dark theme grey
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-pre-market-gainers/',
     ),
     StockCategory(
       title: "Pre Market Losers",
       icon: Icons.money_off,
-      color:const Color(0xFF8B6F47), // iOS Dark theme brown
+      color: const Color(0xFF8B6F47), // iOS Dark theme brown
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-pre-market-losers/',
     ),
     StockCategory(
       title: "Highest Revenue",
       icon: Icons.account_balance,
-      color:const Color(0xFF32D74B), // iOS Dark theme light green
+      color: const Color(0xFF32D74B), // iOS Dark theme light green
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-highest-revenue/',
     ),
     StockCategory(
       title: "Most Expensive",
       icon: Icons.account_balance_wallet,
-      color:const Color(0xFFD0FD3E), // iOS Dark theme lime
+      color: const Color(0xFFD0FD3E), // iOS Dark theme lime
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-most-expensive/',
     ),
     StockCategory(
       title: "Penny Stocks",
       icon: Icons.emoji_people,
-      color:const Color(0xFF66D9E8), // iOS Dark theme teal accent
+      color: const Color(0xFF66D9E8), // iOS Dark theme teal accent
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-penny-stocks/ ',
     ),
     StockCategory(
       title: "Overbought",
       icon: Icons.work,
-      color:const Color(0xFF0A84FF), // iOS Dark theme blue accent
+      color: const Color(0xFF0A84FF), // iOS Dark theme blue accent
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-overbought/',
     ),
     StockCategory(
       title: "Oversold",
       icon: Icons.nightlight_round,
-      color:const Color(0xFF8A4AF3), // iOS Dark theme deep purple
+      color: const Color(0xFF8A4AF3), // iOS Dark theme deep purple
       route:
           'https://in.tradingview.com/markets/stocks-usa/market-movers-oversold/',
     ),
@@ -191,7 +192,7 @@ class StockCategoriesScreen extends StatelessWidget {
           preferredSize: const Size.fromHeight(0.5),
           child: Container(
             height: 0.5,
-            color:const Color(0xFF2C2C2E), // iOS Dark theme border
+            color: const Color(0xFF2C2C2E), // iOS Dark theme border
           ),
         ),
       ),
@@ -249,13 +250,14 @@ class StockCategoriesScreen extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: () {
-          Get.to(() => StockListScreen(url: category.route));
+          Get.find<GoogleAdsController>()
+              .navigateWithAd(nextPage: StockListScreen(url: category.route));
         },
         borderRadius:
             BorderRadius.circular(12), // Slightly reduced border radius
         child: Container(
           decoration: BoxDecoration(
-            color:const Color(0xFF1C1C1E), // iOS Dark theme card background
+            color: const Color(0xFF1C1C1E), // iOS Dark theme card background
             borderRadius:
                 BorderRadius.circular(12), // Slightly reduced border radius
             border: Border.all(
@@ -284,7 +286,7 @@ class StockCategoriesScreen extends StatelessWidget {
                 Expanded(
                   child: Text(
                     category.title,
-                    style:const TextStyle(
+                    style: const TextStyle(
                       fontSize: 14, // Reduced font size
                       fontWeight: FontWeight.w600,
                       color: Color(0xFFFFFFFF), // iOS Dark theme text

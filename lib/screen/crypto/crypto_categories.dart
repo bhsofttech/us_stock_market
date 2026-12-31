@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:us_stock_market/controller/google_ads_controller.dart';
 import 'package:us_stock_market/screen/stocks/stock_list_screen.dart';
 
 class CryptoCategoriesScreen extends StatelessWidget {
@@ -171,7 +172,8 @@ class CryptoCategoriesScreen extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: () {
-          Get.to(() => StockListScreen(url: category.route));
+          Get.find<GoogleAdsController>().navigateWithAd(
+              nextPage: StockListScreen(url: category.route));
         },
         borderRadius:
             BorderRadius.circular(12), // Slightly reduced border radius
